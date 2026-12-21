@@ -15,7 +15,7 @@ class $modify(ClickbotLayer, GJBaseGameLayer) {
         auto volume = static_cast<float>(mod->getSettingValue<double>("volume"));
 
         FMODAudioEngine::sharedEngine()->playEffect(
-            utils::string::pathToString(file), 1.f, 0.f, volume
+            file.string(), 1.f, 0.f, volume
         );
     }
 };
