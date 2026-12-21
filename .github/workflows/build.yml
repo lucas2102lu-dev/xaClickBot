@@ -19,5 +19,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: xaClickBot-Android64
-          path: ${{ steps.build.outputs.build-output }}
-          
+          path: build/*.geode
