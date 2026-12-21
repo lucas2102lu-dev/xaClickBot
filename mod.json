@@ -1,21 +1,38 @@
-#include <Geode/Geode.hpp>
-#include <Geode/modify/GJBaseGameLayer.hpp>
-
-using namespace geode::prelude;
-
-class $modify(ClickbotLayer, GJBaseGameLayer) {
-    void handleButton(bool down, int button, bool isPlayer1) {
-        GJBaseGameLayer::handleButton(down, button, isPlayer1);
-
-        auto mod = Mod::get();
-        if (!mod->getSettingValue<bool>("enabled")) return;
-        if (!down && !mod->getSettingValue<bool>("releases")) return;
-
-        auto file = mod->getResourcesDir() / (down ? "click.wav" : "release.wav");
-        auto volume = static_cast<float>(mod->getSettingValue<double>("volume"));
-
-        FMODAudioEngine::sharedEngine()->playEffect(
-            utils::string::pathToString(file), 1.f, 0.f, volume
-        );
-    }
-};
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"version": "v1.0.0",
+	"id": "lucas2102lu.xaclickbot",
+	"name": "xaClickBot",
+	"developer": "lucas2102lu",
+	"description": "Clickbot procedural ultra-realista para spam no Geometry Dash",
+	"settings": {
+		"enabled": {
+			"name": "Ativar Clickbot",
+			"type": "bool",
+			"default": true
+		},
+		"releases": {
+			"name": "Sons de Release",
+			"type": "bool",
+			"default": true
+		},
+		"volume": {
+			"name": "Volume",
+			"type": "float",
+			"default": 0.85,
+			"min": 0.0,
+			"max": 1.0
+		},
+		"spam-threshold": {
+			"name": "Sensibilidade do Spam (ms)",
+			"description": "Intervalo abaixo disso ativa o modo spam mais seco e rapido",
+			"type": "int",
+			"default": 75,
+			"min": 30,
+			"max": 150
+		}
+	}
+}
