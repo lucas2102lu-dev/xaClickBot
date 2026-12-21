@@ -1,15 +1,21 @@
-{
-  "geode": "6.1.0",
-  "gd": { "win": "2.2091", "android": "2.2091", "mac": "2.2091", "ios": "2.2091" },
-  "version": "v1.0.0",
-  "id": "seunome.clickbot",
-  "name": "Clickbot",
-  "developer": "SeuNome",
-  "description": "Toca som de clique ao apertar e soltar.",
-  "resources": { "files": ["resources/*.wav"] },
-  "settings": {
-    "enabled": { "name": "Ativado", "type": "bool", "default": true },
-    "volume": { "name": "Volume", "type": "float", "default": 1.0, "min": 0.0, "max": 2.0, "control": { "slider": true } },
-    "releases": { "name": "Som ao soltar", "type": "bool", "default": true }
-  }
-}
+#include <Geode/Geode.hpp>
+#include <Geode/modify/GJBaseGameLayer.hpp>
+
+using namespace geode::prelude;
+
+class $modify(ClickbotLayer, GJBaseGameLayer) {
+    void handleButton(bool down, int button, bool isPlayer1) {
+        GJBaseGameLayer::handleButton(down, button, isPlayer1);
+
+        auto mod = Mod::get();
+        if (!mod->getSettingValue<bool>("enabled")) return;
+        if (!down && !mod->getSettingValue<bool>("releases")) return;
+
+        auto file = mod->getResourcesDir() / (down ? "click.wav" : "release.wav");
+        auto volume = static_cast<float>(mod->getSettingValue<double>("volume"));
+
+        FMODAudioEngine::sharedEngine()->playEffect(
+            file.string(), 1.f, 0.f, volume
+        );
+    }
+};
